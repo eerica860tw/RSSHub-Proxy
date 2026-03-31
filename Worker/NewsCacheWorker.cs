@@ -113,7 +113,7 @@ namespace RSSHub_Proxy.Worker
                     Content: CleanHtml(item.Summary?.Text ?? item.Copyright?.Text ?? ""), 
                     Link: item.Links.FirstOrDefault()?.Uri.ToString() ?? "",
                     Categories: item.Categories.Select(x => x.Name).ToList(),
-                    PublishDate: item.PublishDate.UtcDateTime
+                    PublishDate: item.PublishDate.LocalDateTime
                 )).ToList();
                 _newsCache[route] = items;
                 return true;
