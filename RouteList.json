@@ -1,7 +1,7 @@
 [
     {
         "categoryName": "taiwan",
-        "categoryDescription": "當用戶詢問「台灣本地新聞、政治局勢、社會動態或台灣發生的大事」時，請進入此分類尋找合適的來源。",
+        "categoryDescription": "台灣本地新聞、政治局勢、社會動態",
         "sources": [
             {
                 "name": "中央社 - 台灣政經要聞",
@@ -22,7 +22,7 @@
     },
     {
         "categoryName": "international",
-        "categoryDescription": "當用戶詢問「國際局勢、全球大事、地緣政治或特定國家的重大事件」時，請進入此分類尋找合適的來源。",
+        "categoryDescription": "國際局勢、全球大事、地緣政治或特定國家的重大事件",
         "sources": [
             {
                 "name": "路透社 - 全球國際要聞 (英文)",
@@ -43,7 +43,7 @@
     },
     {
         "categoryName": "finance",
-        "categoryDescription": "當用戶詢問「總體經濟、股市表現、企業財報、產業動態或各國央行政策」時，請進入此分類尋找合適的來源。",
+        "categoryDescription": "總體經濟、股市表現、企業財報、產業動態或各國央行政策",
         "sources": [
             {
                 "name": "路透社 - 商業與財經 (英文)",
