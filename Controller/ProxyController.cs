@@ -29,7 +29,7 @@ public class ProxyController : ControllerBase
     {
         var news = _worker.GetNewsCache(route);
         if (news == null) return NotFound(new { error = "Cache not found. Ensure route is pre-fetched or exists in route list." });
-        return Ok(news.Select(x => new { x.Title, x.Link, SequenceID = news.ToList().IndexOf(x) }));
+        return Ok(news.Select(x => new { x.SequenceID, x.Title, x.PublishDate, x.Categories }));
     }
 
     [HttpGet]
@@ -39,6 +39,7 @@ public class ProxyController : ControllerBase
         var news = _worker.GetNewsCache(route);
         if (news == null) return NotFound(new { error = "Cache not found. Ensure route is pre-fetched or exists in route list." });
         if (sequenceID < 0 || sequenceID >= news.Count()) return NotFound(new { error = "Sequence ID out of range." });
-        return Ok(news.ElementAt(sequenceID));
+        NewsItem item = news.ElementAt(sequenceID);
+        return Ok(new { item.Title, item.Content, item.Link, item.PublishDate });
     }
 }

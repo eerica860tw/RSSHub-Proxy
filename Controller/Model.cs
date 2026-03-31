@@ -4,15 +4,17 @@ using System.Text.Json.Serialization;
 
 namespace RSSHub_Proxy.Controller;
 
-public record RssItem(
+public record NewsItem(
+    int SequenceID,
     string Title,
-    string Summary,
+    string Content,
     string Link,
+    List<string> Categories,
     DateTimeOffset PublishDate
 );
 
 public record RouteInfo(
-    [property: JsonPropertyName("name")]string Name,
+    [property: JsonPropertyName("name")] string Name,
     [property: JsonPropertyName("description")] string Description,
     [property: JsonPropertyName("rsshubRoute")] string RsshubRoute
 );

@@ -27,13 +27,13 @@ namespace RSSHub_Proxy.Worker
         private readonly ConcurrentDictionary<string, ScheduledTaskEntry> _tasks = new();
         
         private List<CategoryItem> _categoryList;
-        private ConcurrentDictionary<string, IEnumerable<RssItem>> _newsCache;
+        private ConcurrentDictionary<string, IEnumerable<NewsItem>> _newsCache;
 
         public NewsCacheWorker(ILogger<NewsCacheWorker> logger, IConfiguration configuration)
         {
             _logger = logger;
             _configuration = configuration;
-            _newsCache = new ConcurrentDictionary<string, IEnumerable<RssItem>>();
+            _newsCache = new ConcurrentDictionary<string, IEnumerable<NewsItem>>();
             
             using FileStream openStream = System.IO.File.OpenRead("RouteList.json");
             _categoryList = JsonSerializer.Deserialize<List<CategoryItem>>(openStream) ?? new List<CategoryItem>();
@@ -44,7 +44,7 @@ namespace RSSHub_Proxy.Worker
 
         public IReadOnlyList<CategoryItem> GetCategoryList() => _categoryList.AsReadOnly();
 
-        public IEnumerable<RssItem>? GetNewsCache(string route)
+        public IEnumerable<NewsItem>? GetNewsCache(string route)
         {
             return _newsCache.TryGetValue(route, out var news) ? news : null;
         }
@@ -106,13 +106,15 @@ namespace RSSHub_Proxy.Worker
                 var feed = SyndicationFeed.Load(xmlReader);
                 
                 // 2. 轉換與過濾邏輯
-                var items = feed.Items.Select(item => new RssItem(
+                var items = feed.Items.Select((item, index) => new NewsItem(
+                    SequenceID: index,
                     Title: item.Title.Text,
                     // 清除 HTML 標籤以節省 Token
-                    Summary: CleanHtml(item.Summary?.Text ?? item.Copyright?.Text ?? ""), 
+                    Content: CleanHtml(item.Summary?.Text ?? item.Copyright?.Text ?? ""), 
                     Link: item.Links.FirstOrDefault()?.Uri.ToString() ?? "",
-                    PublishDate: item.PublishDate
-                ));
+                    Categories: item.Categories.Select(x => x.Name).ToList(),
+                    PublishDate: item.PublishDate.UtcDateTime
+                )).ToList();
                 _newsCache[route] = items;
                 return true;
             }
