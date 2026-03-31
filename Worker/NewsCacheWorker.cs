@@ -116,8 +116,9 @@ namespace RSSHub_Proxy.Worker
                 _newsCache[route] = items;
                 return true;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                _logger.LogError(ex, "Error occurred during News Prefetch.");
                 return false;
             }
         }
