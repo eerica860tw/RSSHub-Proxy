@@ -1,0 +1,65 @@
+[
+    {
+        "categoryName": "taiwan",
+        "categoryDescription": "當用戶詢問「台灣本地新聞、政治局勢、社會動態或台灣發生的大事」時，請進入此分類尋找合適的來源。",
+        "sources": [
+            {
+                "name": "中央社 - 台灣政經要聞",
+                "description": "提供最即時、客觀且具備高公信力的台灣本地重大政治與社會新聞。",
+                "rsshubRoute": "/cna/aipl"
+            },
+            {
+                "name": "聯合新聞網 - 台灣要聞快訊",
+                "description": "適合獲取台灣本地最新、最即時的滾動式綜合新聞與突發事件快訊。",
+                "rsshubRoute": "/udn/news/breakingnews/1"
+            },
+            {
+                "name": "公視新聞網 - 焦點新聞",
+                "description": "提供深度且中立的台灣社會事件報導，適合需要重點新聞總結或無特定政黨色彩的資訊時使用。",
+                "rsshubRoute": "/pts"
+            }
+        ]
+    },
+    {
+        "categoryName": "international",
+        "categoryDescription": "當用戶詢問「國際局勢、全球大事、地緣政治或特定國家的重大事件」時，請進入此分類尋找合適的來源。",
+        "sources": [
+            {
+                "name": "路透社 - 全球國際要聞 (英文)",
+                "description": "權威通訊社，提供最即時且無特定國家偏見的全球重大地緣政治與國際事件（英文原文）。",
+                "rsshubRoute": "/reuters/world"
+            },
+            {
+                "name": "中央社 - 國際外電",
+                "description": "以繁體中文/台灣視角快速了解最新國際新聞與各國外電編譯。",
+                "rsshubRoute": "/cna/aopl"
+            },
+            {
+                "name": "聯合新聞網 - 全球快訊",
+                "description": "提供國際間突發事件的即時中文快訊與初步報導。",
+                "rsshubRoute": "/udn/news/breakingnews/5"
+            }
+        ]
+    },
+    {
+        "categoryName": "finance",
+        "categoryDescription": "當用戶詢問「總體經濟、股市表現、企業財報、產業動態或各國央行政策」時，請進入此分類尋找合適的來源。",
+        "sources": [
+            {
+                "name": "路透社 - 商業與財經 (英文)",
+                "description": "提供全球視角的即時商業新聞、市場數據與經濟指標快訊（英文原文）。",
+                "rsshubRoute": "/reuters/business"
+            },
+            {
+                "name": "中央社 - 財經與證券",
+                "description": "專注於台股表現、台灣企業財報、半導體等在地產業動態的客觀資訊。",
+                "rsshubRoute": "/cna/asc"
+            },
+            {
+                "name": "聯合新聞網 - 產經快訊",
+                "description": "提供台灣與國際財經、企業動態及產業趨勢的即時中文快訊。",
+                "rsshubRoute": "/udn/news/breakingnews/6"
+            }
+        ]
+    }
+]
