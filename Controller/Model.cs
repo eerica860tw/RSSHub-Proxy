@@ -24,3 +24,8 @@ public record CategoryItem(
     [property: JsonPropertyName("categoryDescription")] string CategoryDescription,
     [property: JsonPropertyName("sources")] List<RouteInfo> Sources
 );
+
+public record ProxyRequest(
+    [property: JsonPropertyName("route")] string? Route,
+    [property: JsonPropertyName("sequenceID")] int? SequenceID
+);
